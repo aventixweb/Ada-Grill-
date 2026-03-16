@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ada Grill Bad Lippspringe – Der beste Döner, Pizza & Grillgerichte. Frisch vom Grill. Große Portionen. Schnelle Lieferung. Jetzt bestellen!">
+<meta name="keywords" content="Ada Grill, Döner Bad Lippspringe, Pizza, Türkischer Grill, Lieferung, Takeaway">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Ada Grill – Der beste Döner in Bad Lippspringe">
+<meta property="og:description" content="Frisch vom Grill. Große Portionen. Schnelle Lieferung.">
+<meta property="og:type" content="restaurant">
+<title>Ada Grill – Der beste Döner in Bad Lippspringe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+ :root {
+ --black: #0a0a0a;
+ --dark: #111111;
+ --dark2: #1a1a1a;
+ --dark3: #222222;
+ --orange: #f05a1a;
+ --orange-bright: #ff6a20;
+ --gold: #d4a843;
+ --gold-light: #f0c060;
+ --white: #f8f4ef;
+ --white-dim: rgba(248,244,239,0.7);
+ --white-faint: rgba(248,244,239,0.15);
+ --border: rgba(248,244,239,0.08);
+ --shadow-orange: 0 0 40px rgba(240,90,26,0.25);
+ --font-display: 'Bebas Neue', sans-serif;
+ --font-head: 'Syne', sans-serif;
+ --font-body: 'DM Sans', sans-serif;
+ --radius: 16px;
+ --radius-sm: 10px;
+ }
+
+ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+ html { scroll-behavior: smooth; font-size: 16px; }
+
+ body {
+ background: var(--black);
+ color: var(--white);
+ font-family: var(--font-body);
+ overflow-x: hidden;
+ -webkit-font-smoothing: antialiased;
+ }
+
+ /* SCROLLBAR */
+ ::-webkit-scrollbar { width: 4px; }
+ ::-webkit-scrollbar-track { background: var(--black); }
+ ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+ /* SELECTION */
+ ::selection { background: var(--orange); color: #000; }
+
+ /* NAV */
+ nav {
+ position: fixed;
+ top: 0; left: 0; right: 0;
+ z-index: 100;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 20px 40px;
+ background: transparent;
+ transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+ }
+ nav.scrolled {
+ background: rgba(10,10,10,0.95);
+ backdrop-filter: blur(20px);
+ padding: 14px 40px;
+ border-bottom: 1px solid var(--border);
+ }
+ .nav-logo {
+ font-family: var(--font-display);
+ font-size: 2rem;
+ letter-spacing: 0.04em;
+ color: var(--white);
+ text-decoration: none;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ }
+ .nav-logo span { color: var(--orange); }
+ .nav-links {
+ display: flex;
+ gap: 32px;
+ list-style: none;
+ }
+ .nav-links a {
+ color: var(--white-dim);
+ text-decoration: none;
+ font-family: var(--font-head);
+ font-weight: 600;
+ font-size: 0.82rem;
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ transition: color 0.2s;
+ }
+ .nav-links a:hover { color: var(--orange); }
+ .nav-cta {
+ background: var(--orange);
+ color: #fff !important;
+ padding: 10px 22px !important;
+ border-radius: 50px;
+ transition: background 0.2s, transform 0.2s !important;
+ }
+ .nav-cta:hover { background: var(--orange-bright) !important; transform: scale(1.04) !important; }
+
+ /* HERO */
+ #hero {
+ position: relative;
+ min-height: 100svh;
+ display: flex;
+ align-items: center;
+ overflow: hidden;
+ }
+ .hero-bg {
+ position: absolute;
+ inset: 0;
+ background:
+ radial-gradient(ellipse 70% 80% at 60% 40%, rgba(240,90,26,0.18) 0%, transparent 70%),
+ radial-gradient(ellipse 50% 60% at 80% 70%, rgba(212,168,67,0.08) 0%, transparent 60%),
+ linear-gradient(160deg, #0a0a0a 0%, #0f0d0b 50%, #0a0a0a 100%);
+ }
+ .hero-grid {
+ position: absolute;
+ inset: 0;
+ background-image:
+ linear-gradient(rgba(248,244,239,0.025) 1px, transparent 1px),
+ linear-gradient(90deg, rgba(248,244,239,0.025) 1px, transparent 1px);
+ background-size: 60px 60px;
+ mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 75%);
+ }
+ .hero-food-img {
+ position: absolute;
+ right: -2%;
+ top: 50%;
+ transform: translateY(-50%);
+ width: 56%;
+ max-width: 820px;
+ height: 100%;
+ object-fit: cover;
+ object-position: center;
+ opacity: 0.9;
+ mask-image: linear-gradient(to right, transparent 0%, black 30%, black 70%, transparent 100%),
+ linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+ -webkit-mask-image: linear-gradient(to right, transparent 0%, black 30%, black 70%, transparent 100%),
+ linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+ -webkit-mask-composite: source-in;
+ mask-composite: intersect;
+ filter: contrast(1.05) saturate(1.2);
+ }
+ .hero-content {
+ position: relative;
+ z-index: 2;
+ padding: 120px 40px 100px;
+ max-width: 680px;
+ }
+ .hero-badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ background: rgba(240,90,26,0.12);
+ border: 1px solid rgba(240,90,26,0.3);
+ color: var(--orange);
+ font-family: var(--font-head);
+ font-weight: 700;
+ font-size: 0.72rem;
+ letter-spacing: 0.18em;
+ text-transform: uppercase;
+ padding: 8px 18px;
+ border-radius: 50px;
+ margin-bottom: 28px;
+ animation: fadeUp 0.6s ease both;
+ }
+ .hero-badge::before {
+ content: '';
+ width: 6px; height: 6px;
+ background: var(--orange);
+ border-radius: 50%;
+ animation: pulse 2s infinite;
+ }
+ @keyframes pulse {
+ 0%, 100% { opacity: 1; transform: scale(1); }
+ 50% { opacity: 0.5; transform: scale(0.8); }
+ }
+ h1 {
+ font-family: var(--font-display);
+ font-size: clamp(3.2rem, 9vw, 7rem);
+ line-height: 0.95;
+ letter-spacing: 0.02em;
+ color: var(--white);
+ margin-bottom: 20px;
+ animation: fadeUp 0.7s 0.1s ease both;
+ }
+ h1 .highlight {
+ color: var(--orange);
+ display: block;
+ }
+ .hero-sub {
+ font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+ color: var(--white-dim);
+ line-height: 1.65;
+ margin-bottom: 40px;
+ max-width: 480px;
+ font-weight: 300;
+ animation: fadeUp 0.7s 0.2s ease both;
+ }
+ .hero-btns {
+ display: flex;
+ gap: 14px;
+ flex-wrap: wrap;
+ animation: fadeUp 0.7s 0.3s ease both;
+ }
+ .btn-primary {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ background: var(--orange);
+ color: #fff;
+ font-family: var(--font-head);
+ font-weight: 700;
+ font-size: 0.9rem;
+ letter-spacing: 0.05em;
+ padding: 16px 32px;
+ border-radius: 50px;
+ text-decoration: none;
+ border: none; cursor: pointer;
+ transition: all 0.25s;
+ box-shadow: 0 8px 30px rgba(240,90,26,0.35);
+ }
+ .btn-primary:hover {
+ background: var(--orange-bright);
+ transform: translateY(-2px);
+ box-shadow: 0 14px 40px rgba(240,90,26,0.5);
+ }
+ .btn-secondary {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ background: transparent;
+ color: var(--white);
+ font-family: var(--font-head);
+ font-weight: 700;
+ font-size: 0.9rem;
+ letter-spacing: 0.05em;
+ padding: 15px 30px;
+ border-radius: 50px;
+ border: 1px solid var(--border);
+ text-decoration: none;
+ cursor: pointer;
+ transition: all 0.25s;
+ }
+ .btn-secondary:hover {
+ border-color: rgba(248,244,239,0.3);
+ background: var(--white-faint);
+ transform: translateY(-2px);
+ }
+ .hero-stats {
+ display: flex;
+ gap: 40px;
+ margin-top: 56px;
+ animation: fadeUp 0.7s 0.4s ease both;
+ }
+ .stat-item { display: flex; flex-direction: column; gap: 3px; }
+ .stat-num {
+ font-family: var(--font-display);
+ font-size: 2.2rem;
+ color: var(--orange);
+ line-height: 1;
+ }
+ .stat-label {
+ font-size: 0.75rem;
+ color: var(--white-dim);
+ font-weight: 400;
+ letter-spacing: 0.05em;
+ }
+ .hero-scroll {
+ position: absolute;
+ bottom: 32px;
+ left: 50%;
+ transform: translateX(-50%);
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 8px;
+ color: var(--white-dim);
+ font-size: 0.7rem;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ font-family: var(--font-head);
+ animation: fadeIn 1s 1s ease both;
+ }
+ .scroll-line {
+ width: 1px;
+ height: 44px;
+ background: linear-gradient(to bottom, var(--orange), transparent);
+ animation: scrollLine 2s ease infinite;
+ }
+ @keyframes scrollLine {
+ 0% { transform: scaleY(0); transform-origin: top; }
+ 50% { transform: scaleY(1); transform-origin: top; }
+ 51% { transform-origin: bottom; }
+ 100% { transform: scaleY(0); transform-origin: bottom; }
+ }
+
+ /* SECTION COMMONS */
+ section { padding: 100px 40px; }
+ .section-label {
+ font-family: var(--font-head);
+ font-weight: 700;
+ font-size: 0.72rem;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ color: var(--orange);
+ margin-bottom: 16px;
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ }
+ .section-label::before {
+ content: '';
+ display: block;
+ width: 30px; height: 2px;
+ background: var(--orange);
+ border-radius: 1px;
+ }
+ h2 {
+ font-family: var(--font-display);
+ font-size: clamp(2.4rem, 6vw, 4.5rem);
+ line-height: 1;
+ letter-spacing: 0.03em;
+ color: var(--white);
+ margin-bottom: 16px;
+ }
+ .section-sub {
+ color: var(--white-dim);
+ font-size: 1rem;
+ line-height: 1.7;
+ font-weight: 300;
+ max-width: 520px;
+ }
+
+ /* FOOD SHOWCASE */
+ #showcase {
+ background: var(--dark);
+ position: relative;
+ overflow: hidden;
+ }
+ #showcase::before {
+ content: '';
+ position: absolute;
+ top: 0; left: 50%;
+ transform: translateX(-50%);
+ width: 600px; height: 1px;
+ background: linear-gradient(90deg, transparent, var(--orange), transparent);
+ }
+ .showcase-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-end;
+ gap: 20px;
+ margin-bottom: 56px;
+ flex-wrap: wrap;
+ }
+ .food-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 20px;
+ }
+ .food-card {
+ position: relative;
+ border-radius: var(--radius);
+ overflow: hidden;
+ background: var(--dark2);
+ border: 1px solid var(--border);
+ cursor: pointer;
+ transition: transform 0.35s cubic-bezier(0.23,1,0.32,1), box-shadow 0.35s;
+ aspect-ratio: 4/5;
+ }
+ .food-card:hover {
+ transform: translateY(-8px) scale(1.01);
+ box-shadow: 0 24px 60px rgba(0,0,0,0.5), var(--shadow-orange);
+ }
+ .food-card:first-child {
+ grid-row: span 2;
+ aspect-ratio: unset;
+ }
+ .food-card-img {
+ width: 100%; height: 100%;
+ object-fit: cover;
+ transition: transform 0.6s cubic-bezier(0.23,1,0.32,1);
+ filter: brightness(0.85) saturate(1.1);
+ }
+ .food-card:hover .food-card-img { transform: scale(1.06); }
+ .food-card-overlay {
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
+ }
+ .food-card-info {
+ position: absolute;
+ bottom: 0; left: 0; right: 0;
+ padding: 24px 20px 20px;
+ }
+ .food-card-tag {
+ display: inline-block;
+ background: var(--orange);
+ color: #fff;
+ font-family: var(--font-head);
+ font-weight: 700;
+ font-size: 0.65rem;
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ padding: 4px 10px;
+ border-radius: 50px;
+ margin-bottom: 8px;
+ }
+ .food-card-name {
+ font-family: var(--font-display);
+ font-size: clamp(1.4rem, 3vw, 2rem);
+ letter-spacing: 0.03em;
+ color: var(--white);
+ line-height: 1.1;
+ }
+ .food-card-desc {
+ font-size: 0.8rem;
+ color: rgba(248,244,239,0.65);
+ margin-top: 5px;
+ font-weight: 300;
+ }
+ /* Unsplash food images as CSS backgrounds */
+ .food-card[data-item="doener"] .food-card-img { background: linear-gradient(135deg, #2a1810 0%, #5a2a10 50%, #3a1a08 100%); }
+ .food-card[data-item="teller"] .food-card-img { background: linear-gradient(135deg, #1a2a10 0%, #2a4a15 50%, #1a2a08 100%); }
+ .food-card[data-item="pizza"] .food-card-img { background: linear-gradient(135deg, #2a1508 0%, #4a2010 50%, #2a1208 100%); }
+ .food-card[data-item="lahmacun"] .food-card-img { background: linear-gradient(135deg, #251510 0%, #452010 50%, #201008 100%); }
+ .food-card[data-item="pide"] .food-card-img { background: linear-gradient(135deg, #201a08 0%, #403510 50%, #201a05 100%); }
+
+ /* MENU */
+ #menu {
+ background: var(--black);
+ position: relative;
+ }
+ .menu-header { text-align: center; margin-bottom: 56px; }
+ .menu-header .section-label { justify-content: center; }
+ .menu-header .section-sub { margin: 0 auto; text-align: center; }
+ .menu-tabs {
+ display: flex;
+ gap: 8px;
+ overflow-x: auto;
+ padding-bottom: 4px;
+ margin-bottom: 40px;
+ scrollbar-width: none;
+ -webkit-overflow-scrolling: touch;
+ }
+ .menu-tabs::-webkit-scrollbar { display: none; }
+ .menu-tab {
+ flex-shrink: 0;
+ padding: 10px 22px;
+ border-radius: 50px;
+ font-family: var(--font-head);
+ font-weight: 700;
+ font-size: 0.78rem;
+ letter-spacing: 0.08em;
+ cursor: pointer;
+ border: 1px solid var(--border);
+ background: transparent;
+ color: var(--white-dim);
+ transition: all 0.2s;
+ }
+ .menu-tab.active, .menu-tab:hover {
+ background: var(--orange);
+ color: #fff;
+ border-color: var(--orange);
+ }
+ .menu-category { display: none; }
+ .menu-category.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+ .menu-item {
+ background: var(--dark2);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-sm);
+ padding: 20px;
+ display: flex;
+ gap: 14px;
+ align-items: flex-start;
+ transition: border-color 0.25s, background 0.25s, transform 0.25s;
+ }
+ .menu-item:hover {
+ border-color: rgba(240,90,26,0.3);
+ background: var(--dark3);
+ transform: translateY(-2px);
+ }
+ .menu-emoji {
+ font-size: 1.8rem;
+ flex-shrink: 0;
+ width: 44px; height: 44px;
+ display: flex; align-items: center; justify-content: center;
+ background: var(--dark3);
+ border-radius: 10px;
+ }
+ .menu-item-body { flex: 1; min-width: 0; }
+ .menu-item-name {
+ font-family: var(--font-head);
+ font-weight: 700;
+ font-size: 0.95rem;
+ color: var(--white);
+ margin-bottom: 4px;
+ }
+ .menu-item-desc {
+ font-size: 0.78rem;
+ color: var(--white-dim);
+ line-height: 1.5;
+ font-weight: 300;
+ }
+ .menu-item-price {
+ font-family: var(--font-display);
+ font-size: 1.3rem;
+ color: var(--gold-light);
+ letter-spacing: 0.03em;
+ flex-shrink: 0;
+ align-self: center;
+ }
+
+ /* WHY ADA GRILL */
+ #why {
+ background: var(--dark);
+ position: relative;
+ overflow: hidden;
+ }
+ #why::after {
+ content: 'ADA';
+ position: absolute;
+ right: -3%;
+ bottom: -5%;
+ font-family: var(--font-display);
+ font-size: clamp(8rem, 20vw, 18rem);
+ color: rgba(248,244,239,0.02);
+ pointer-events: none;
+ letter-spacing: -0.05em;
+ line-height: 1;
+ }
+ .why-inner {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 80px;
+ align-items: center;
+ }
+ .why-cards {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 16px;
+ }
+ .why-card {
+ background: var(--dark2);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 28px 24px;
+ position: relative;
+ overflow: hidden;
+ transition: transform 0.3s, border-color 0.3s;
+ }
+ .why-card:hover {
+ transform: translateY(-4px);
+ border-color: rgba(240,90,26,0.25);
+ }
+ .why-card::before {
+ content: '';
+ position: absolute;
+ top: 0; left: 0; right: 0;
+ height: 2px;
+ background: linear-gradient(90deg, var(--orange), transparent);
+ opacity: 0;
+ transition: opacity 0.3s;
+ }
+ .why-card:hover::before { opacity: 1; }
+ .why-icon {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ width: 48px; height: 48px;
+ background: rgba(240,90,26,0.1);
+ border: 1px solid rgba(240,90,26,0.2);
+ border-radius: 12px;
+ margin-bottom: 16px;
+ color: var(--orange);
+ }
+ .why-card-title {
+ font-family: var(--font-head);
+ font-weight: 800;
+ font-size: 1rem;
+ color: var(--white);
+ margin-bottom: 8px;
+ }
+ .why-card-text {
+ font-size: 0.8rem;
+ color: var(--white-dim);
+ line-height: 1.6;
+ font-weight: 300;
+ }
+
+ /* REVIEWS */
+ #reviews {
+ background: var(--black);
+ text-align: center;
+ }
+ .reviews-header { margin-bottom: 56px; }
+ .reviews-header .section-label { justify-content: center; }
+ .rating-big {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 20px;
+ margin: 24px 0 12px;
+ flex-wrap: wrap;
+ }
+ .rating-num {
+ font-family: var(--font-display);
+ font-size: clamp(3rem, 8vw, 5rem);
+ color: var(--gold-light);
+ line-height: 1;
+ }
+ .rating-right { text-align: left; }
+ .stars { color: var(--gold); font-size: 1.4rem; letter-spacing: 2px; }
+ .rating-count { font-size: 0.85rem; color: var(--white-dim); margin-top: 4px; }
+ .reviews-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 20px;
+ margin-top: 48px;
+ text-align: left;
+ }
+ .review-card {
+ background: var(--dark2);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 28px 24px;
+ transition: transform 0.3s, border-color 0.3s;
+ }
+ .review-card:hover {
+ transform: translateY(-4px);
+ border-color: rgba(212,168,67,0.2);
+ }
+ .review-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 12px; }
+ .review-text {
+ font-size: 0.88rem;
+ color: var(--white-dim);
+ line-height: 1.7;
+ font-style: italic;
+ margin-bottom: 16px;
+ font-weight: 300;
+ }
+ .review-author {
+ font-family: var(--font-head);
+ font-weight: 700;
+ font-size: 0.82rem;
+ color: var(--white);
+ }
+ .review-date { font-size: 0.72rem; color: rgba(248,244,239,0.35); margin-top: 3px; }
+
+ /* ORDER CTA */
+ #order {
+ background: var(--dark);
+ position: relative;
+ overflow: hidden;
+ text-align: center;
+ }
+ #order::before {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background:
+ radial-gradient(ellipse 60% 60% at 50% 50%, rgba(240,90,26,0.12) 0%, transparent 70%);
+ }
+ .order-inner {
+ position: relative;
+ max-width: 700px;
+ margin: 0 auto;
+ }
+ .order-inner h2 { font-size: clamp(2.4rem, 7vw, 5rem); margin-bottom: 16px; }
+ .order-inner h2 span { color: var(--orange); }
+ .order-btns {
+ display: flex;
+ gap: 16px;
+ justify-content: center;
+ flex-wrap: wrap;
+ margin-top: 40px;
+ }
+ .btn-gold {
+ background: var(--gold);
+ color: #0a0a0a;
+ font-family: var(--font-head);
+ font-weight: 700;
+ font-size: 0.9rem;
+ padding: 16px 32px;
+ border-radius: 50px;
+ text-decoration: none;
+ border: none; cursor: pointer;
+ transition: all 0.25s;
+ display: inline-flex; align-items: center; gap: 8px;
+ box-shadow: 0 8px 30px rgba(212,168,67,0.3);
+ }
+ .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+ /* MAP */
+ #location { background: var(--black); padding: 80px 40px; }
+ .location-inner {
+ display: grid;
+ grid-template-columns: 1fr 1.4fr;
+ gap: 48px;
+ align-items: center;
+ }
+ .map-container {
+ border-radius: var(--radius);
+ overflow: hidden;
+ border: 1px solid var(--border);
+ height: 380px;
+ position: relative;
+ }
+ .map-container iframe {
+ width: 100%; height: 100%;
+ border: none;
+ filter: grayscale(80%) invert(90%) contrast(90%);
+ }
+ .location-info { display: flex; flex-direction: column; gap: 24px; }
+ .info-item { display: flex; gap: 16px; align-items: flex-start; }
+ .info-icon {
+ width: 44px; height: 44px;
+ background: rgba(240,90,26,0.1);
+ border: 1px solid rgba(240,90,26,0.2);
+ border-radius: 10px;
+ display: flex; align-items: center; justify-content: center;
+ font-size: 1.1rem;
+ flex-shrink: 0;
+ }
+ .info-text { flex: 1; }
+ .info-label {
+ font-family: var(--font-head);
+ font-weight: 700;
+ font-size: 0.72rem;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ color: var(--orange);
+ margin-bottom: 4px;
+ }
+ .info-value {
+ font-size: 0.9rem;
+ color: var(--white);
+ line-height: 1.6;
+ font-weight: 300;
+ }
+ .info-value a { color: var(--white); text-decoration: none; }
+ .info-value a:hover { color: var(--orange); }
+
+ /* CONTACT */
+ #contact {
+ background: var(--dark);
+ border-top: 1px solid var(--border);
+ border-bottom: 1px solid var(--border);
+ }
+ .contact-inner {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 80px;
+ align-items: start;
+ }
+ .hours-table { width: 100%; margin-top: 20px; }
+ .hours-row {
+ display: flex;
+ justify-content: space-between;
+ padding: 12px 0;
+ border-bottom: 1px solid var(--border);
+ font-size: 0.88rem;
+ }
+ .hours-row:last-child { border-bottom: none; }
+ .hours-day { color: var(--white-dim); font-weight: 300; }
+ .hours-time { color: var(--white); font-family: var(--font-head); font-weight: 600; }
+ .hours-time.open { color: var(--orange); }
+
+ /* FOOTER */
+ footer {
+ background: var(--black);
+ padding: 60px 40px 120px;
+ border-top: 1px solid var(--border);
+ }
+ .footer-inner {
+ display: grid;
+ grid-template-columns: 1.5fr 1fr 1fr;
+ gap: 60px;
+ margin-bottom: 48px;
+ }
+
+ .footer-logo {
+ font-family: var(--font-display);
+ font-size: 2.4rem;
+ letter-spacing: 0.04em;
+ color: var(--white);
+ text-decoration: none;
+ margin-bottom: 14px;
+ display: block;
+ }
+ .footer-logo span { color: var(--orange); }
+ .footer-tagline {
+ font-size: 0.82rem;
+ color: var(--white-dim);
+ line-height: 1.7;
+ font-weight: 300;
+ max-width: 260px;
+ margin-bottom: 24px;
+ }
+ .footer-title {
+ font-family: var(--font-head);
+ font-weight: 700;
+ font-size: 0.72rem;
+ letter-spacing: 0.15em;
+ text-transform: uppercase;
+ color: var(--orange);
+ margin-bottom: 20px;
+ }
+ .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+ .footer-links a {
+ color: var(--white-dim);
+ text-decoration: none;
+ font-size: 0.85rem;
+ font-weight: 300;
+ transition: color 0.2s;
+ }
+ .footer-links a:hover { color: var(--white); }
+ .footer-bottom {
+ border-top: 1px solid var(--border);
+ padding-top: 24px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 16px;
+ flex-wrap: wrap;
+ }
+ .footer-copy {
+ font-size: 0.78rem;
+ color: rgba(248,244,239,0.3);
+ font-weight: 300;
+ }
+ .footer-legal {
+ display: flex;
+ gap: 20px;
+ }
+ .footer-legal a {
+ font-size: 0.78rem;
+ color: rgba(248,244,239,0.3);
+ text-decoration: none;
+ font-weight: 300;
+ transition: color 0.2s;
+ }
+ .footer-legal a:hover { color: var(--orange); }
+
+ /* STICKY BOTTOM BAR */
+ .sticky-bar {
+ position: fixed;
+ bottom: 0; left: 0; right: 0;
+ z-index: 200;
+ background: rgba(10,10,10,0.97);
+ backdrop-filter: blur(20px);
+ border-top: 1px solid var(--border);
+ padding: 12px 20px;
+ display: none;
+ gap: 10px;
+ align-items: center;
+ }
+ .sticky-bar .btn-primary, .sticky-bar .btn-secondary {
+ flex: 1;
+ justify-content: center;
+ padding: 14px 16px;
+ font-size: 0.85rem;
+ }
+ .sticky-bar .btn-secondary {
+ border-color: rgba(248,244,239,0.15);
+ }
+
+ /* MODAL OVERLAY */
+ .modal-overlay {
+ display: none;
+ position: fixed;
+ inset: 0;
+ z-index: 1000;
+ background: rgba(0,0,0,0.92);
+ backdrop-filter: blur(10px);
+ align-items: center;
+ justify-content: center;
+ padding: 20px;
+ }
+ .modal-overlay.open { display: flex; }
+ .modal {
+ background: var(--dark2);
+ border: 1px solid var(--border);
+ border-radius: 20px;
+ padding: 40px;
+ max-width: 700px;
+ width: 100%;
+ max-height: 85vh;
+ overflow-y: auto;
+ position: relative;
+ }
+ .modal-close {
+ position: absolute;
+ top: 16px; right: 20px;
+ background: var(--dark3);
+ border: none;
+ color: var(--white-dim);
+ font-size: 1.2rem;
+ cursor: pointer;
+ width: 36px; height: 36px;
+ border-radius: 50%;
+ display: flex; align-items: center; justify-content: center;
+ transition: background 0.2s;
+ }
+ .modal-close:hover { background: var(--orange); color: #fff; }
+ .modal h3 {
+ font-family: var(--font-display);
+ font-size: 2rem;
+ margin-bottom: 20px;
+ color: var(--white);
+ }
+ .modal p, .modal address {
+ font-size: 0.88rem;
+ color: var(--white-dim);
+ line-height: 1.8;
+ font-weight: 300;
+ font-style: normal;
+ margin-bottom: 14px;
+ }
+ .modal h4 {
+ font-family: var(--font-head);
+ font-weight: 700;
+ font-size: 0.85rem;
+ color: var(--orange);
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ margin: 20px 0 8px;
+ }
+
+ /* ANIMATIONS */
+ @keyframes fadeUp {
+ from { opacity: 0; transform: translateY(24px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+ @keyframes fadeIn {
+ from { opacity: 0; }
+ to { opacity: 1; }
+ }
+ .reveal {
+ opacity: 0;
+ transform: translateY(30px);
+ transition: opacity 0.7s ease, transform 0.7s ease;
+ }
+ .reveal.visible {
+ opacity: 1;
+ transform: none;
+ }
+
+ /* MOBILE */
+ @media (max-width: 900px) {
+ nav { padding: 16px 20px; }
+ nav.scrolled { padding: 12px 20px; }
+ .nav-links { display: none; }
+ section { padding: 70px 20px; }
+ h1 { font-size: clamp(2.8rem, 11vw, 4rem); }
+ .hero-content { padding: 100px 20px 80px; }
+ .hero-food-img { width: 100%; opacity: 0.25; right: 0; }
+ .hero-stats { gap: 24px; }
+ .food-grid { grid-template-columns: repeat(2, 1fr); }
+ .food-card:first-child { grid-row: unset; }
+ .why-inner { grid-template-columns: 1fr; gap: 40px; }
+ .reviews-grid { grid-template-columns: 1fr; }
+ .location-inner { grid-template-columns: 1fr; }
+ .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+ .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+ .footer-bottom { flex-direction: column; align-items: flex-start; }
+ footer { padding-bottom: 100px; }
+ .sticky-bar { display: flex; }
+ #location { padding: 70px 20px; }
+ .map-container { height: 280px; }
+ .why-cards { grid-template-columns: 1fr 1fr; }
+ }
+ @media (max-width: 600px) {
+ .food-grid { grid-template-columns: 1fr; }
+ .hero-btns { flex-direction: column; }
+ .hero-btns .btn-primary, .hero-btns .btn-secondary { width: 100%; justify-content: center; }
+ .order-btns { flex-direction: column; }
+ .order-btns a { width: 100%; justify-content: center; }
+ .why-cards { grid-template-columns: 1fr; }
+ h2 { font-size: 2.2rem; }
+ }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+ <a href="#" class="nav-logo">Ada<span>.</span>Grill</a>
+ <ul class="nav-links">
+ <li><a href="#showcase">Gerichte</a></li>
+ <li><a href="#menu">Speisekarte</a></li>
+ <li><a href="#reviews">Bewertungen</a></li>
+ <li><a href="#location">Standort</a></li>
+ <li><a href="https://www.lieferando.de/en/menu/ada-grill-bad-lippspringe" target="_blank" class="nav-cta">Jetzt bestellen</a></li>
+ </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+ <div class="hero-bg"></div>
+ <div class="hero-grid"></div>
+ <img
+ class="hero-food-img"
+ src="adagril.jpg"
+ alt="Frischer Döner vom Grill bei Ada Grill Bad Lippspringe"
+ loading="eager"
+ onerror="this.style.display='none'"
+ >
+ <div class="hero-content">
+ <div class="hero-badge">Bad Lippspringe · Seit Jahren</div>
+ <h1>Der beste<br><span class="highlight">Döner</span><br>in Bad Lippspringe</h1>
+ <p class="hero-sub">Frisch vom Grill. Große Portionen. Schnelle Lieferung — direkt zu dir nach Hause.</p>
+ <div class="hero-btns">
+ <a href="#menu" class="btn-primary">
+ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+ Speisekarte ansehen
+ </a>
+ <a href="https://www.lieferando.de/en/menu/ada-grill-bad-lippspringe" target="_blank" class="btn-secondary">
+ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+ Jetzt bestellen
+ </a>
+ </div>
+ <div class="hero-stats">
+ <div class="stat-item">
+ <span class="stat-num">3.9<span style="font-size:0.7em;color:var(--gold)"> ★</span></span>
+ <span class="stat-label">Google Rating</span>
+ </div>
+ <div class="stat-item">
+ <span class="stat-num">300+</span>
+ <span class="stat-label">Bewertungen</span>
+ </div>
+ <div class="stat-item">
+ <span class="stat-num">10J</span>
+ <span class="stat-label">In Bad Lippspringe</span>
+ </div>
+ </div>
+ </div>
+ <div class="hero-scroll">
+ Scroll
+ <div class="scroll-line"></div>
+ </div>
+</section>
+
+<!-- FOOD SHOWCASE -->
+<section id="showcase">
+ <div class="showcase-header reveal">
+ <div>
+ <div class="section-label">Unsere Highlights</div>
+ <h2>Gerichte,<br>die süchtig machen</h2>
+ </div>
+ <p class="section-sub">Handgemacht. Frisch zubereitet.<br>Jeden Tag aufs Neue.</p>
+ </div>
+ <div class="food-grid reveal">
+ <div class="food-card" data-item="doener">
+ <img class="food-card-img" src="istockphoto-860985288-612x612.jpg" alt="Döner Kebab" onerror="this.src=''; this.style.background='linear-gradient(135deg,#2a1810,#5a2a10)'">
+ <div class="food-card-overlay"></div>
+ <div class="food-card-info">
+ <span class="food-card-tag">Bestseller</span>
+ <div class="food-card-name">Döner Kebab</div>
+ <div class="food-card-desc">Zartes Fleisch, frische Zutaten, hausgemachte Soße</div>
+ </div>
+ </div>
+ <div class="food-card" data-item="pizza">
+ <img class="food-card-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80&auto=format" alt="Pizza" onerror="this.src=''; this.style.background='linear-gradient(135deg,#2a1508,#4a2010)'">
+ <div class="food-card-overlay"></div>
+ <div class="food-card-info">
+ <span class="food-card-tag">Beliebt</span>
+ <div class="food-card-name">Pizza</div>
+ <div class="food-card-desc">Knusprig gebacken mit frischen Belägen</div>
+ </div>
+ </div>
+ <div class="food-card" data-item="lahmacun">
+ <img class="food-card-img" src="istockphoto-1253910220-612x612.jpg" alt="Lahmacun" onerror="this.src=''; this.style.background='linear-gradient(135deg,#251510,#452010)'">
+ <div class="food-card-overlay"></div>
+ <div class="food-card-info">
+ <span class="food-card-tag">Türkisch</span>
+ <div class="food-card-name">Lahmacun</div>
+ <div class="food-card-desc">Hauchdünn, würzig und unwiderstehlich</div>
+ </div>
+ </div>
+ <div class="food-card" data-item="teller">
+ <img class="food-card-img" src="salatspenderteller-doener-teller-mit-salat_109656-2148.avif" alt="Döner Teller" onerror="this.src=''; this.style.background='linear-gradient(135deg,#1a2a10,#2a4a15)'">
+ <div class="food-card-overlay"></div>
+ <div class="food-card-info">
+ <span class="food-card-tag">Groß</span>
+ <div class="food-card-name">Döner Teller</div>
+ <div class="food-card-desc">Saftig auf Reis & Salat — üppige Portion</div>
+ </div>
+ </div>
+ <div class="food-card" data-item="pide">
+ <img class="food-card-img" src="turkish-pide-traditional-food-with-beef-vegetables_2829-14110.avif" alt="Pide" onerror="this.src=''; this.style.background='linear-gradient(135deg,#201a08,#403510)'">
+ <div class="food-card-overlay"></div>
+ <div class="food-card-info">
+ <span class="food-card-tag">Ofenfrisch</span>
+ <div class="food-card-name">Pide</div>
+ <div class="food-card-desc">Türkische Fladenbrotpizza frisch aus dem Ofen</div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+ <div class="menu-header reveal">
+ <div class="section-label">Vollständige Karte</div>
+ <h2>Speisekarte</h2>
+ <p class="section-sub">Von Döner bis Pizza — für jeden Geschmack ist was dabei.</p>
+ </div>
+ <div class="menu-tabs reveal">
+ <button class="menu-tab active" data-cat="vorspeisen">Vorspeisen</button>
+ <button class="menu-tab" data-cat="salate">Salate</button>
+ <button class="menu-tab" data-cat="doener">Döner</button>
+ <button class="menu-tab" data-cat="dueruem">Dürüm</button>
+ <button class="menu-tab" data-cat="pizza">Pizza</button>
+ <button class="menu-tab" data-cat="calzone">Calzone</button>
+ <button class="menu-tab" data-cat="pasta">Pasta</button>
+ <button class="menu-tab" data-cat="lahmacun">Lahmacun & Pide</button>
+ <button class="menu-tab" data-cat="grill">Grill</button>
+ <button class="menu-tab" data-cat="haehnchen">Hähnchen</button>
+ <button class="menu-tab" data-cat="falafel">Falafel & Veg.</button>
+ <button class="menu-tab" data-cat="imbiss">Imbiss</button>
+ <button class="menu-tab" data-cat="beilagen">Beilagen</button>
+ <button class="menu-tab" data-cat="getraenke">Getränke</button>
+ </div>
+
+ <!-- VORSPEISEN -->
+ <div id="vorspeisen" class="menu-category active reveal">
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Weichkäse mit Ezme</div><div class="menu-item-desc"></div></div><div class="menu-item-price">6,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Sigara Böreği (5 Stück)</div><div class="menu-item-desc">Fetakäse eingerollt in Blätterteig mit Tzatziki</div></div><div class="menu-item-price">6,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Kalte Platte</div><div class="menu-item-desc">Mit gemischtem Salat, Ezme Sarma, Tzatziki, Weichkäse, Oliven und Peperoni</div></div><div class="menu-item-price">10,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Cocktail</div><div class="menu-item-desc"></div></div><div class="menu-item-price">4,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Sarma (5 Stück)</div><div class="menu-item-desc">Gefüllte Weinblätter mit Tzatziki</div></div><div class="menu-item-price">6,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Tzatziki mit Ezme</div><div class="menu-item-desc"></div></div><div class="menu-item-price">6,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Weichkäse</div><div class="menu-item-desc"></div></div><div class="menu-item-price">4,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Tzatziki</div><div class="menu-item-desc"></div></div><div class="menu-item-price">4,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Ezme</div><div class="menu-item-desc">Scharfe Gemüsesauce auf frischem Gemüse</div></div><div class="menu-item-price">4,50 €</div></div>
+ </div>
+
+ <!-- SALATE -->
+ <div id="salate" class="menu-category">
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Bauernsalat</div><div class="menu-item-desc">Gemischter Salat mit Eisbergsalat, Gurken, Zwiebeln und Tomaten</div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Spezial-Salat</div><div class="menu-item-desc">Eisbergsalat mit Mais, Thunfisch, Zwiebeln, Oliven, Peperoni, Tomaten, Gurken, Krautsalat und Weichkäse</div></div><div class="menu-item-price">7,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Ada Spezial-Salat</div><div class="menu-item-desc">Gemischter Salat mit Gurken, Tomaten, Paprika, Gouda, Schinken, Mais und Zwiebeln</div></div><div class="menu-item-price">7,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Hawaii Salat</div><div class="menu-item-desc">Gemischter Salat mit Schinken und Ananas</div></div><div class="menu-item-price">7,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Mozzarella-Salat</div><div class="menu-item-desc">Mit Tomaten und Zwiebeln</div></div><div class="menu-item-price">7,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Döner-Salat</div><div class="menu-item-desc">Salat-Kreation des Hauses mit Drehspießfleisch</div></div><div class="menu-item-price">7,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Thunfisch-Salat</div><div class="menu-item-desc"></div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Krautsalat</div><div class="menu-item-desc"></div></div><div class="menu-item-price">6,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Karisik Kizartma</div><div class="menu-item-desc">Gebratenes Gemüse mit Tzatziki und Reis</div></div><div class="menu-item-price">10,00 €</div></div>
+ </div>
+
+ <!-- DÖNER -->
+ <div id="doener" class="menu-category">
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Drehspieß-Tasche</div><div class="menu-item-desc">Mit Sauce nach Wahl</div></div><div class="menu-item-price">6,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Big Drehspieß-Tasche</div><div class="menu-item-desc">Mit mehr Fleisch und gemischtem Salat</div></div><div class="menu-item-price">8,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Drehspieß-Tasche Hawaii</div><div class="menu-item-desc">Mit Ananas und gemischtem Salat</div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Drehspieß-Tasche Weichkäse</div><div class="menu-item-desc">Mit gemischtem Salat und Weichkäse</div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Drehspieß Box</div><div class="menu-item-desc">Mit Pommes frites</div></div><div class="menu-item-price">6,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Drehspieß-Teller</div><div class="menu-item-desc">Mit einer Beilage nach Wahl und Salatbeilage</div></div><div class="menu-item-price">10,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Drehspieß-Teller mit gemischtem Salat</div><div class="menu-item-desc"></div></div><div class="menu-item-price">9,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Drehspieß-Teller mit Zwiebeln und Tomaten</div><div class="menu-item-desc"></div></div><div class="menu-item-price">10,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Drehspieß-Teller Bauernsalat</div><div class="menu-item-desc">Mit Fetakäse, dazu eine Beilage nach Wahl</div></div><div class="menu-item-price">11,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Drehspieß überbacken</div><div class="menu-item-desc">Mit Metaxasauce und Gouda überbacken, Beilage Reis oder Pommes</div></div><div class="menu-item-price">11,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Iskender Kebab</div><div class="menu-item-desc">Fladenbrot-Würfel mit Drehspießfleisch, Joghurt und Tomatensauce</div></div><div class="menu-item-price">11,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Kinder Drehspieß-Teller</div><div class="menu-item-desc">Mit Pommes frites</div></div><div class="menu-item-price">8,00 €</div></div>
+ </div>
+
+ <!-- DÜRÜM -->
+ <div id="dueruem" class="menu-category">
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Drehspieß Dürüm</div><div class="menu-item-desc">Dönerfleisch im gerollten Teig mit gemischtem Salat</div></div><div class="menu-item-price">8,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Tavuk Sis Dürüm</div><div class="menu-item-desc">Hähnchenspieß im gerollten Teig mit gemischtem Salat</div></div><div class="menu-item-price">9,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Kusbasi Dürüm</div><div class="menu-item-desc">Lammspieß im gerollten Teig mit gemischtem Salat</div></div><div class="menu-item-price">9,50 €</div></div>
+ </div>
+
+ <!-- PIZZA -->
+ <div id="pizza" class="menu-category">
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Margherita</div><div class="menu-item-desc">Mit Tomatensauce und Käse</div></div><div class="menu-item-price">5,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Funghi</div><div class="menu-item-desc">Mit Pilzen</div></div><div class="menu-item-price">5,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Schinken</div><div class="menu-item-desc">Mit Schinken</div></div><div class="menu-item-price">5,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Salami</div><div class="menu-item-desc">Mit Salami</div></div><div class="menu-item-price">5,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Paprika</div><div class="menu-item-desc">Mit Paprika</div></div><div class="menu-item-price">5,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Broccoli</div><div class="menu-item-desc">Mit Broccoli</div></div><div class="menu-item-price">5,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Roma</div><div class="menu-item-desc">Mit Schinken und Pilzen</div></div><div class="menu-item-price">6,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Hawaii</div><div class="menu-item-desc">Mit Schinken und Ananas</div></div><div class="menu-item-price">6,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Napoletana</div><div class="menu-item-desc">Mit Sardellen und Oliven</div></div><div class="menu-item-price">6,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Caprese</div><div class="menu-item-desc">Mit frischen Tomaten und Mozzarella</div></div><div class="menu-item-price">6,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Vegetaria</div><div class="menu-item-desc">Mit Paprika, Fetakäse und frischen Tomaten</div></div><div class="menu-item-price">6,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Gemüse</div><div class="menu-item-desc">Mit Broccoli, Pilzen und Mais</div></div><div class="menu-item-price">6,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Spaghetti</div><div class="menu-item-desc">Mit Spaghetti und Bolognesesauce</div></div><div class="menu-item-price">6,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Spinaci</div><div class="menu-item-desc">Mit Spinat, Ei und Knoblauch</div></div><div class="menu-item-price">6,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Marina</div><div class="menu-item-desc">Mit Thunfisch, Sardellen und Zwiebeln</div></div><div class="menu-item-price">6,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Salami-Thunfisch</div><div class="menu-item-desc">Mit Salami und Thunfisch</div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Mexicana</div><div class="menu-item-desc">Mit Hackfleisch, Zwiebeln, Paprika, Mais und scharfer Peperoni</div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Romana</div><div class="menu-item-desc">Mit Salami, Schinken und Pilzen</div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Rustica</div><div class="menu-item-desc">Mit Salami, Paprika und Broccoli</div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Quattro Formaggi</div><div class="menu-item-desc">Mit Mozzarella, Gorgonzola und Fetakäse</div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Tonno Cipolla</div><div class="menu-item-desc">Mit Thunfisch und Zwiebeln</div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Drehspieß Pizza</div><div class="menu-item-desc">Mit Dönerfleisch und Zwiebeln</div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Sucuk</div><div class="menu-item-desc">Mit türkischer Knoblauchwurst und Ei</div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Ada Spezial</div><div class="menu-item-desc">Mit Dönerfleisch, Zwiebeln und Metaxasauce</div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Shrimps</div><div class="menu-item-desc">Mit Shrimps und Knoblauch</div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizza Frutti di Mare</div><div class="menu-item-desc">Mit Meeresfrüchten</div></div><div class="menu-item-price">7,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizzabrot mit Thunfisch</div><div class="menu-item-desc"></div></div><div class="menu-item-price">5,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizzabrot mit Kräuterbutter</div><div class="menu-item-desc"></div></div><div class="menu-item-price">5,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizzabrot mit Gouda</div><div class="menu-item-desc"></div></div><div class="menu-item-price">5,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pizzabrot mit Weichkäse</div><div class="menu-item-desc"></div></div><div class="menu-item-price">5,00 €</div></div>
+ </div>
+
+ <!-- CALZONE -->
+ <div id="calzone" class="menu-category">
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Calzone Ramona (Ø 28 cm)</div><div class="menu-item-desc">Gefüllt mit Salami, Schinken und Pilzen</div></div><div class="menu-item-price">10,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Calzone Tonno (Ø 28 cm)</div><div class="menu-item-desc">Gefüllt mit Thunfisch und Zwiebeln</div></div><div class="menu-item-price">10,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Calzone Drehspieß (Ø 28 cm)</div><div class="menu-item-desc">Gefüllt mit Drehspießfleisch und Zwiebeln</div></div><div class="menu-item-price">10,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Chef Calzone (Ø 28 cm)</div><div class="menu-item-desc">Mit Drehspießfleisch, Zwiebeln, Paprika, Weichkäse, Champignons und doppelt Käse</div></div><div class="menu-item-price">11,00 €</div></div>
+ </div>
+
+ <!-- PASTA -->
+ <div id="pasta" class="menu-category">
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Spaghetti Bolognese</div><div class="menu-item-desc">Mit Tomaten-Hackfleischsauce</div></div><div class="menu-item-price">7,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Spaghetti Carbonara</div><div class="menu-item-desc">Mit Schinken, Ei, Käse und Sahnesauce</div></div><div class="menu-item-price">8,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Spaghetti 4 Käsesorten</div><div class="menu-item-desc">Mit Mozzarella, Gorgonzola, Feta und Gouda überbacken</div></div><div class="menu-item-price">9,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Spaghetti Ada</div><div class="menu-item-desc">Mit Schinken, Broccoli, Pilzen und Gouda überbacken</div></div><div class="menu-item-price">9,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Tortellini Bolognese</div><div class="menu-item-desc">Mit Tomaten-Hackfleischsauce</div></div><div class="menu-item-price">7,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Tortellini Josephine</div><div class="menu-item-desc">Mit Schinken und Sahnesauce</div></div><div class="menu-item-price">8,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Tortellini 4 Käsesorten</div><div class="menu-item-desc">Mit Mozzarella, Gorgonzola, Feta und Gouda überbacken</div></div><div class="menu-item-price">9,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Tortellini Ada</div><div class="menu-item-desc">Mit Schinken, Broccoli, Pilzen und Gouda überbacken</div></div><div class="menu-item-price">9,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Weichkäse überbacken</div><div class="menu-item-desc">Mit Paprika und Tomaten, dazu Brot</div></div><div class="menu-item-price">9,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Grüne Bohnen-Auflauf</div><div class="menu-item-desc">Mit Feta, wird mit Brot serviert</div></div><div class="menu-item-price">9,00 €</div></div>
+ </div>
+
+ <!-- LAHMACUN & PIDE -->
+ <div id="lahmacun" class="menu-category">
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Lahmacun mit Sauce nach Wahl</div><div class="menu-item-desc">Mit gemischtem Salat</div></div><div class="menu-item-price">6,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Lahmacun Spezial</div><div class="menu-item-desc">Mit gemischtem Salat und Drehspießfleisch</div></div><div class="menu-item-price">8,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Lahmacun Chef-Art</div><div class="menu-item-desc">Mit Drehspießfleisch, Gouda und gemischtem Salat</div></div><div class="menu-item-price">10,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Lahmacun überbacken</div><div class="menu-item-desc">Mit Drehspießfleisch, Tomaten, Metaxasauce und gemischtem Salat</div></div><div class="menu-item-price">10,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pide mit Hackfleisch und Ei</div><div class="menu-item-desc"></div></div><div class="menu-item-price">9,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pide mit Spinat und Ei</div><div class="menu-item-desc"></div></div><div class="menu-item-price">9,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pide mit Gouda</div><div class="menu-item-desc"></div></div><div class="menu-item-price">9,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pide mit Weichkäse</div><div class="menu-item-desc"></div></div><div class="menu-item-price">9,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pide Ada Spezial</div><div class="menu-item-desc">Mit türkischer Knoblauchwurst, Ei, Tomaten, Paprika und Käse überbacken</div></div><div class="menu-item-price">10,00 €</div></div>
+ </div>
+
+ <!-- GRILL -->
+ <div id="grill" class="menu-category">
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Köfte – Lammfrikadellen</div><div class="menu-item-desc">Mit gemischtem Salat und Beilage nach Wahl</div></div><div class="menu-item-price">17,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Tavuk Siskebab – Hähnchenspieße (2 Stück)</div><div class="menu-item-desc">Mit gemischtem Salat und Beilage nach Wahl</div></div><div class="menu-item-price">17,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Kusbasi Siskebab – Lammspieße (2 Stück)</div><div class="menu-item-desc">Mit gemischtem Salat und Beilage nach Wahl</div></div><div class="menu-item-price">19,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pirzola – Lammkoteletts (3 Stück)</div><div class="menu-item-desc">Mit gemischtem Salat und Beilage nach Wahl</div></div><div class="menu-item-price">20,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Ada Platte</div><div class="menu-item-desc">Lammkoteletts, Lammspieß, Frikadellen und Drehspießfleisch mit Salat und Pommes oder Reis</div></div><div class="menu-item-price">22,00 €</div></div>
+ </div>
+
+ <!-- HÄHNCHEN -->
+ <div id="haehnchen" class="menu-category">
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Hähnchenschnitzel</div><div class="menu-item-desc">Mit Beilage nach Wahl</div></div><div class="menu-item-price">9,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Chicken Nuggets (7 Stück)</div><div class="menu-item-desc"></div></div><div class="menu-item-price">6,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Chicken Nuggets (7 Stück) mit Pommes und Salat</div><div class="menu-item-desc"></div></div><div class="menu-item-price">9,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Jäger-Hähnchenschnitzel</div><div class="menu-item-desc">Mit Beilage nach Wahl</div></div><div class="menu-item-price">10,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Paprika-Hähnchenschnitzel Ungarischer Art</div><div class="menu-item-desc">Mit Beilage nach Wahl</div></div><div class="menu-item-price">10,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Zwiebel-Hähnchenschnitzel</div><div class="menu-item-desc">Mit Beilage nach Wahl</div></div><div class="menu-item-price">10,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Hawaii-Hähnchenschnitzel</div><div class="menu-item-desc">Mit Beilage nach Wahl</div></div><div class="menu-item-price">10,00 €</div></div>
+ </div>
+
+ <!-- FALAFEL & VEGETARISCH -->
+ <div id="falafel" class="menu-category">
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Vegetarische Tasche</div><div class="menu-item-desc">Mit gemischtem Salat und Weichkäse</div></div><div class="menu-item-price">5,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Vegetarischer Dürüm</div><div class="menu-item-desc">Mit gemischtem Salat und Weichkäse</div></div><div class="menu-item-price">6,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Falafel Tasche</div><div class="menu-item-desc">Mit gemischtem Salat und Sauce</div></div><div class="menu-item-price">6,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Falafel Rolle</div><div class="menu-item-desc">Mit gemischtem Salat und Sauce</div></div><div class="menu-item-price">8,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Falafel Teller</div><div class="menu-item-desc">Mit gemischtem Salat, Pommes frites und Sauce</div></div><div class="menu-item-price">10,00 €</div></div>
+ </div>
+
+ <!-- IMBISS -->
+ <div id="imbiss" class="menu-category">
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Bratwurst</div><div class="menu-item-desc"></div></div><div class="menu-item-price">3,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Currywurst</div><div class="menu-item-desc"></div></div><div class="menu-item-price">4,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Bratwurst mit Pommes frites</div><div class="menu-item-desc"></div></div><div class="menu-item-price">6,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Mantaplatte</div><div class="menu-item-desc"></div></div><div class="menu-item-price">7,00 €</div></div>
+ </div>
+
+ <!-- BEILAGEN & SAUCEN -->
+ <div id="beilagen" class="menu-category">
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Pommes frites</div><div class="menu-item-desc"></div></div><div class="menu-item-price">3,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Reis</div><div class="menu-item-desc"></div></div><div class="menu-item-price">4,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Metaxasauce</div><div class="menu-item-desc"></div></div><div class="menu-item-price">4,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Ketchup</div><div class="menu-item-desc"></div></div><div class="menu-item-price">1,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Cocktail Sauce</div><div class="menu-item-desc"></div></div><div class="menu-item-price">1,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Mayonnaise</div><div class="menu-item-desc"></div></div><div class="menu-item-price">1,00 €</div></div>
+ </div>
+
+ <!-- GETRÄNKE -->
+ <div id="getraenke" class="menu-category">
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Ayran 0,25 l</div><div class="menu-item-desc"></div></div><div class="menu-item-price">2,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Coca-Cola 0,33 l</div><div class="menu-item-desc">Einweg</div></div><div class="menu-item-price">2,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Fanta 0,33 l</div><div class="menu-item-desc">Einweg</div></div><div class="menu-item-price">2,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Sprite 0,33 l</div><div class="menu-item-desc">Einweg</div></div><div class="menu-item-price">2,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Mezzo Mix 0,33 l</div><div class="menu-item-desc">Einweg</div></div><div class="menu-item-price">2,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Fanta Exotic 0,33 l</div><div class="menu-item-desc">Einweg</div></div><div class="menu-item-price">2,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Uludag Gazoz 0,33 l</div><div class="menu-item-desc"></div></div><div class="menu-item-price">2,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Malzbier 0,33 l</div><div class="menu-item-desc">Alkoholfrei</div></div><div class="menu-item-price">2,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Effect Energy 0,33 l</div><div class="menu-item-desc">Erhöhter Koffeingehalt</div></div><div class="menu-item-price">3,00 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Coca Cola 1,0 l</div><div class="menu-item-desc">Mehrweg</div></div><div class="menu-item-price">3,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Fanta 1,0 l</div><div class="menu-item-desc">Mehrweg</div></div><div class="menu-item-price">3,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Sprite 1,0 l</div><div class="menu-item-desc">Mehrweg</div></div><div class="menu-item-price">3,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Weizenbier Alkoholfrei 0,5 l</div><div class="menu-item-desc"></div></div><div class="menu-item-price">3,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Paderborner Export 0,5 l</div><div class="menu-item-desc">6% vol.</div></div><div class="menu-item-price">2,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Paderborner Pils 0,5 l</div><div class="menu-item-desc">5% vol.</div></div><div class="menu-item-price">2,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Krombacher 0,33 l</div><div class="menu-item-desc">5% vol.</div></div><div class="menu-item-price">2,50 €</div></div>
+ <div class="menu-item"><div class="menu-item-body"><div class="menu-item-name">Weizenbier hell 0,5 l</div><div class="menu-item-desc">5% vol.</div></div><div class="menu-item-price">3,50 €</div></div>
+ </div>
+</section>
+
+<!-- WHY ADA GRILL -->
+<section id="why">
+ <div class="why-inner">
+ <div>
+ <div class="section-label reveal">Warum Ada Grill</div>
+ <h2 class="reveal">Geschmack,<br><span style="color:var(--orange)">der überzeugt</span></h2>
+ <p class="section-sub reveal" style="margin-top:16px">Wir setzen auf Qualität, frische Zutaten und echten Grillgeschmack — ohne Kompromisse.</p>
+ <div style="margin-top:32px" class="reveal">
+ <a href="https://www.lieferando.de" target="_blank" class="btn-primary">Jetzt bestellen</a>
+ </div>
+ </div>
+ <div class="why-cards reveal">
+ <div class="why-card">
+ <span class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+ <div class="why-card-title">Frische Zutaten</div>
+ <div class="why-card-text">Täglich frisch eingekauft — keine Fertigprodukte, kein Kompromiss.</div>
+ </div>
+ <div class="why-card">
+ <span class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+ <div class="why-card-title">Direkt vom Grill</div>
+ <div class="why-card-text">Jedes Stück Fleisch kommt frisch vom Holzkohlengrill zu dir.</div>
+ </div>
+ <div class="why-card">
+ <span class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></span>
+ <div class="why-card-title">Riesige Portionen</div>
+ <div class="why-card-text">Bei uns wird niemand hungrig nach Hause gehen — versprochen.</div>
+ </div>
+ <div class="why-card">
+ <span class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+ <div class="why-card-title">Schnell & zuverlässig</div>
+ <div class="why-card-text">Ob Abholung oder Lieferung — du wartest nie lange auf dein Essen.</div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+ <div class="reviews-header reveal">
+ <div class="section-label">Was Gäste sagen</div>
+ <h2>Kundenstimmen</h2>
+ <div class="rating-big">
+ <div class="rating-num">3.9</div>
+ <div class="rating-right">
+ <div class="stars"></div>
+ <div class="rating-count">300+ Bewertungen auf Google</div>
+ </div>
+ </div>
+ </div>
+ <div class="reviews-grid reveal">
+ <div class="review-card">
+ <div class="review-stars"></div>
+ <p class="review-text">„Bester Döner in der ganzen Region! Das Fleisch ist immer frisch und die Portionen sind riesig. Ich komme immer wieder her."</p>
+ <div class="review-author">Thomas K.</div>
+ <div class="review-date">Google Bewertung</div>
+ </div>
+ <div class="review-card">
+ <div class="review-stars"></div>
+ <p class="review-text">„Schnelle Lieferung, super Qualität und mega leckere Lahmacun! Kann ich jedem empfehlen, der echtes türkisches Essen liebt."</p>
+ <div class="review-author">Sarah M.</div>
+ <div class="review-date">Google Bewertung</div>
+ </div>
+ <div class="review-card">
+ <div class="review-stars"></div>
+ <p class="review-text">„Gutes Preis-Leistungs-Verhältnis! Die Döner-Box ist mein Favorit. Freundliches Personal und immer frisches Essen."</p>
+ <div class="review-author">Michael R.</div>
+ <div class="review-date">Google Bewertung</div>
+ </div>
+ </div>
+</section>
+
+<!-- ORDER CTA -->
+<section id="order">
+ <div class="order-inner reveal">
+ <div class="section-label" style="justify-content:center">Jetzt loslegen</div>
+ <h2>Bestelle jetzt<br>dein <span>Lieblingsgericht</span></h2>
+ <p class="section-sub" style="margin:0 auto;text-align:center">Frischer Döner, Pizza und Grillgerichte — bereit für Abholung oder Lieferung.</p>
+ <div class="order-btns">
+ <a href="https://www.lieferando.de/en/menu/ada-grill-bad-lippspringe" target="_blank" class="btn-primary">
+ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+ Jetzt bestellen
+ </a>
+ <a href="tel:+4952529335154" class="btn-gold">
+ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.2C1.61 2.12 2.44 1.19 3.5 1H6.5a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16v.92z"/></svg>
+ Telefonisch bestellen
+ </a>
+ </div>
+ </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+ <div class="location-inner">
+ <div>
+ <div class="section-label reveal">Wo wir sind</div>
+ <h2 class="reveal">Standort</h2>
+ <p class="section-sub reveal" style="margin-top:12px;margin-bottom:32px">Komm direkt vorbei oder ruf uns an — wir freuen uns auf deinen Besuch!</p>
+ <div class="location-info reveal">
+ <div class="info-item">
+ <div class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+ <div class="info-text">
+ <div class="info-label">Adresse</div>
+ <div class="info-value">Detmolder Str. 144<br>33175 Bad Lippspringe</div>
+ </div>
+ </div>
+ <div class="info-item">
+ <div class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.2C1.61 2.12 2.44 1.19 3.5 1H6.5a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16v.92z"/></svg></div>
+ <div class="info-text">
+ <div class="info-label">Telefon</div>
+ <div class="info-value"><a href="tel:+4952529335154">+49 5252 9335154</a></div>
+ </div>
+ </div>
+ <div class="info-item">
+ <div class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+ <div class="info-text">
+ <div class="info-label">Öffnungszeiten</div>
+ <div class="info-value">Mo – So: 12:00 – 22:00 Uhr</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ <div class="map-container reveal">
+ <iframe
+ src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2479.2!2d8.8275!3d51.785!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47ba21a8b4a9a6e9%3A0x1!2sDetmolder+Str.+144%2C+33175+Bad+Lippspringe!5e0!3m2!1sde!2sde!4v1710000000000"
+ allowfullscreen
+ loading="lazy"
+ referrerpolicy="no-referrer-when-downgrade"
+ title="Ada Grill Standort auf Google Maps">
+ </iframe>
+ </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+ <div class="contact-inner">
+ <div class="reveal">
+ <div class="section-label">Kontakt</div>
+ <h2>Ruf uns an</h2>
+ <p class="section-sub" style="margin-top:12px">Fragen, Vorbestellungen oder einfach Hunger? Wir sind täglich von 12 bis 22 Uhr für dich da.</p>
+ <a href="tel:+4952529335154" class="btn-primary" style="margin-top:32px;display:inline-flex">
+ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.2C1.61 2.12 2.44 1.19 3.5 1H6.5a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16v.92z"/></svg>
+ Jetzt anrufen
+ </a>
+ </div>
+ <div class="reveal">
+ <div style="margin-bottom:20px">
+ <div class="section-label">Öffnungszeiten</div>
+ </div>
+ <div class="hours-table">
+ <div class="hours-row"><span class="hours-day">Montag</span><span class="hours-time open">12:00 – 22:00</span></div>
+ <div class="hours-row"><span class="hours-day">Dienstag</span><span class="hours-time open">12:00 – 22:00</span></div>
+ <div class="hours-row"><span class="hours-day">Mittwoch</span><span class="hours-time open">12:00 – 22:00</span></div>
+ <div class="hours-row"><span class="hours-day">Donnerstag</span><span class="hours-time open">12:00 – 22:00</span></div>
+ <div class="hours-row"><span class="hours-day">Freitag</span><span class="hours-time open">12:00 – 22:00</span></div>
+ <div class="hours-row"><span class="hours-day">Samstag</span><span class="hours-time open">12:00 – 22:00</span></div>
+ <div class="hours-row"><span class="hours-day">Sonntag</span><span class="hours-time open">12:00 – 22:00</span></div>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <div class="footer-inner">
+ <div class="footer-brand">
+ <a href="#" class="footer-logo">Ada<span>.</span>Grill</a>
+ <p class="footer-tagline">Türkischer Grill & Fast Food in Bad Lippspringe. Frisch. Groß. Lecker. Täglich von 12 bis 22 Uhr für dich da.</p>
+ <a href="https://www.lieferando.de/en/menu/ada-grill-bad-lippspringe" target="_blank" class="btn-primary" style="font-size:0.82rem;padding:12px 24px">
+ Jetzt auf Lieferando bestellen
+ </a>
+ </div>
+ <div>
+ <div class="footer-title">Kontakt</div>
+ <ul class="footer-links">
+ <li><a href="tel:+4952529335154">+49 5252 9335154</a></li>
+ <li><a href="#">Detmolder Str. 144</a></li>
+ <li><a href="#">33175 Bad Lippspringe</a></li>
+ <li style="margin-top:12px"><a href="#">Mo – So: 12:00 – 22:00</a></li>
+ </ul>
+ </div>
+ <div>
+ <div class="footer-title">Navigation</div>
+ <ul class="footer-links">
+ <li><a href="#showcase">Gerichte</a></li>
+ <li><a href="#menu">Speisekarte</a></li>
+ <li><a href="#reviews">Bewertungen</a></li>
+ <li><a href="#location">Standort</a></li>
+ <li><a href="#contact">Kontakt</a></li>
+ </ul>
+ </div>
+ </div>
+ <div class="footer-bottom">
+ <div class="footer-copy">© 2024 Ada Grill · Detmolder Str. 144, 33175 Bad Lippspringe</div>
+ <div class="footer-legal">
+ <a href="#" onclick="openModal('impressum');return false;">Impressum</a>
+ <a href="#" onclick="openModal('datenschutz');return false;">Datenschutz</a>
+ </div>
+ </div>
+</footer>
+
+<!-- STICKY MOBILE BAR -->
+<div class="sticky-bar" id="stickyBar">
+ <a href="tel:+4952529335154" class="btn-secondary">
+ <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.2C1.61 2.12 2.44 1.19 3.5 1H6.5a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16v.92z"/></svg>
+ Anrufen
+ </a>
+ <a href="https://www.lieferando.de/en/menu/ada-grill-bad-lippspringe" target="_blank" class="btn-primary">
+ <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+ Jetzt bestellen
+ </a>
+</div>
+
+<!-- IMPRESSUM MODAL -->
+<div class="modal-overlay" id="modal-impressum">
+ <div class="modal">
+ <button class="modal-close" onclick="closeModal('impressum')"></button>
+ <h3>Impressum</h3>
+ <h4>Angaben gemäß § 5 TMG</h4>
+ <address>
+ Ada Grill<br>
+ Detmolder Str. 144<br>
+ 33175 Bad Lippspringe<br>
+ Deutschland
+ </address>
+ <h4>Kontakt</h4>
+ <p>Telefon: +49 5252 9335154</p>
+ <h4>Verantwortlich für den Inhalt</h4>
+ <p>Ada Grill, Detmolder Str. 144, 33175 Bad Lippspringe</p>
+ <h4>Haftungsausschluss</h4>
+ <p>Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.</p>
+ <h4>Urheberrecht</h4>
+ <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+ </div>
+</div>
+
+<!-- DATENSCHUTZ MODAL -->
+<div class="modal-overlay" id="modal-datenschutz">
+ <div class="modal">
+ <button class="modal-close" onclick="closeModal('datenschutz')"></button>
+ <h3>Datenschutzerklärung</h3>
+ <h4>1. Datenschutz auf einen Blick</h4>
+ <p>Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie unsere Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.</p>
+ <h4>2. Allgemeine Hinweise und Pflichtinformationen</h4>
+ <p>Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.</p>
+ <h4>3. Datenerfassung auf dieser Website</h4>
+ <p>Diese Website erhebt und nutzt keine personenbezogenen Daten über Besucher. Es werden keine Cookies gesetzt, keine Analysetools eingesetzt und keine Daten an Dritte weitergegeben.</p>
+ <h4>4. Google Maps</h4>
+ <p>Diese Seite nutzt Google Maps zur Darstellung interaktiver Karten. Anbieter ist die Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA. Zur Nutzung der Funktionen von Google Maps ist es notwendig, Ihre IP-Adresse zu speichern. Diese Informationen werden in der Regel an einen Server von Google in den USA übertragen und dort gespeichert. Mehr Informationen zum Umgang mit Nutzerdaten finden Sie in der Datenschutzerklärung von Google.</p>
+ <h4>5. Kontakt</h4>
+ <p>Ada Grill · Detmolder Str. 144 · 33175 Bad Lippspringe · Tel: +49 5252 9335154</p>
+ </div>
+</div>
+
+<script>
+ // NAVBAR SCROLL 
+ const navbar = document.getElementById('navbar');
+ window.addEventListener('scroll', () => {
+ navbar.classList.toggle('scrolled', window.scrollY > 60);
+ }, { passive: true });
+
+ // MENU TABS 
+ document.querySelectorAll('.menu-tab').forEach(tab => {
+ tab.addEventListener('click', () => {
+ document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+ document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+ tab.classList.add('active');
+ document.getElementById(tab.dataset.cat).classList.add('active');
+ });
+ });
+
+ // SCROLL REVEAL 
+ const revealEls = document.querySelectorAll('.reveal');
+ const revealObs = new IntersectionObserver((entries) => {
+ entries.forEach((entry, i) => {
+ if (entry.isIntersecting) {
+ setTimeout(() => entry.target.classList.add('visible'), i * 80);
+ revealObs.unobserve(entry.target);
+ }
+ });
+ }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+ revealEls.forEach(el => revealObs.observe(el));
+
+ // MODALS 
+ function openModal(id) {
+ document.getElementById('modal-' + id).classList.add('open');
+ document.body.style.overflow = 'hidden';
+ }
+ function closeModal(id) {
+ document.getElementById('modal-' + id).classList.remove('open');
+ document.body.style.overflow = '';
+ }
+ document.querySelectorAll('.modal-overlay').forEach(overlay => {
+ overlay.addEventListener('click', e => {
+ if (e.target === overlay) {
+ overlay.classList.remove('open');
+ document.body.style.overflow = '';
+ }
+ });
+ });
+
+ // SMOOTH SCROLL 
+ document.querySelectorAll('a[href^="#"]').forEach(a => {
+ a.addEventListener('click', e => {
+ const target = document.querySelector(a.getAttribute('href'));
+ if (target) {
+ e.preventDefault();
+ target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+ }
+ });
+ });
+</script>
+</body>
+</html>
